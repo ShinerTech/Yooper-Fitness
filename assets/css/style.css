@@ -504,11 +504,18 @@ header.main-header .container {
     border-radius: 10px;
 }
 
-.pricing-img-container {
-    max-width: 800px;
+.pricing-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    max-width: var(--container-max);
     margin: 0 auto;
+}
+
+.pricing-images img {
+    width: 100%;
+    height: auto;
     border-radius: 20px;
-    overflow: hidden;
     box-shadow: var(--shadow-lg);
 }
 
@@ -617,6 +624,10 @@ footer {
 }
 
 @media (max-width: 768px) {
+    .pricing-images {
+        grid-template-columns: 1fr;
+    }
+
     header.main-header {
         padding: 0.5rem 0;
     }
